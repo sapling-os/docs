@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'book/**'
-      - '.github/workflows/deploy-book.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,8 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BOOK_DIR: "book" 
-  OUTPUT_DIR: "sapling-docs" 
+  OUTPUT_DIR: "sapling-docs"
 
 jobs:
   build:
@@ -35,7 +31,6 @@ jobs:
           mdbook-version: 'latest'
 
       - name: Build book
-        working-directory: ${{ env.BOOK_DIR }}
         run: mdbook build
 
       - name: Setup Pages
@@ -44,7 +39,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "${{ env.BOOK_DIR }}/${{ env.OUTPUT_DIR }}"
+          path: "${{ env.OUTPUT_DIR }}"
 
   deploy:
     environment:
