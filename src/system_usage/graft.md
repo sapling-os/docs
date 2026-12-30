@@ -1,13 +1,13 @@
 # Graft and `.graft` Files
 
-Graft is the package manager for Sapling. It uses `.graft` files stored in a configurable location to fetch, build, and track the software installed on your system. Everything configurable about graft is tracked in `/usr/graft.toml`.
+Graft is the package manager for Sapling. It uses `.graft` files stored in a configurable location to fetch, build, and track the software installed on your system. Everything configurable about graft is tracked in `/etc/graft.toml`.
 ___
 
 ## Example `graft.toml`
 ```toml
 [paths]
 root = "/"
-scion_directory = "/var/cache/graft/"
+graft_directory = "/var/cache/graft/"
 db_directory = "/var/cache/graft/db/"
 pkg_cache_directory = "/var/cache/graft/pkgs/"
 

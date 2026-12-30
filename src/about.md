@@ -9,13 +9,15 @@ The Sapling Project follows these five design goals.
 1. **Everything from source.**
     - All programs build from auditable sources, bootstrapped from a small seed that's possible to read and understand. 
 2. **Reproducibility over interactivity.**
-    - It should be trivial to configure and rebuild one's system with a few simple commands. A large shell script or list of manually executed steps is not sufficient for a system to be 'reproducible'. Where possible, the final system should not be a product of the order in which it was constructed.
-3. **the user is smart, don't hide things from them.**
+    - It should be trivial to configure and rebuild one's system with a few simple commands. 
+    - A large shell script or list of manually executed steps is not sufficient for a system to be 'reproducible'. 
+    - Where possible, the final system should not be a product of the order in which it was constructed.
+3. **The user is smart, don't hide things from them.**
     - No section of the installation process should be swept under the rug for the sake of simplicity.
 4. **Getting new software should not be hard.**
     - If one has a package definition, it should take one command to install it. If one has the correct source files, network should not be required.
 5. **Everything configurable is plain text, and easy to edit.**
-    - A basic text editor like vi or nano should be sufficient to configure all programs and create declarative package management.
+    - A basic text editor like vi or nano should be sufficient to configure all programs and utilize declarative package management.
 
 ___
 
@@ -30,14 +32,19 @@ ___
 ___
 ## Inspiration
 
-Sapling is inspired by several distributions. On the package management side, Arch Linux and Gentoo were the main inspirations. We were captured by the idea of declarative package management, but the modify -> rebuild -> switch loop as seen in NixOS never really felt right. 
+Sapling is inspired by several distributions. On the package management side, Arch Linux and Gentoo were the main inspirations. We were captured by the idea of declarative package management, but the modify -> rebuild -> switch loop as seen in NixOS never really felt right to us. 
 
 Sapling's Graft package manager provides the best of both declarative and imperative package management. Declarative management is trivial with the `system` package, while individual packages can still be added and removed from the command line.
 
 Sapling's installation process is most heavily taken from Linux From Scratch. The agency and freedom provided by LFS are matched by no other mainstream distribution, but there were still improvements to be made. 
 
-For one, you need a functional linux system to install from. This means relying on precompiled binaries somewhere in the toolchain, and potential for a 'trusting trust' attack. Also, installing Linux From Scratch means hours of tediously copy-and-pasting commands, and one mistake or cut corner means the system isn't guarenteed to be the same every time. Sapling fixes both of those issues with bootstrapping from the EFI environment and a more automated installation process.
+For one, you need a functional linux system to install from. This means relying on many precompiled binaries, and potential for a 'trusting trust' attack. Also, installing Linux From Scratch means hours of tediously copy-and-pasting commands, and one mistake or cut corner means the system isn't guarenteed to be the same every time. Sapling fixes both of those issues by bootstrapping from the EFI environment with a much more automated installation process.
 ___
-## Project Status and Timeline
+## Project Status
 
-Nothing is functional yet.
+- [X] Bootstrap from UEFI into Linux 2.4 for multithreading.
+- [X] Bootstrap from Linux 2.4 into Linux 4.19 for modern compatability.
+- [X] Compile and boot into Linux 7.3 with network support and `graft`.
+- [ ] Complete bootstrap and installation as package installation via `graft`.
+- [ ] Easy-to-use graphical installer for the system setting up the USB.
+- [ ] Package hosting for easy access to additional software.
